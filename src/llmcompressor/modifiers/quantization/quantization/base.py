@@ -13,6 +13,7 @@ from llmcompressor.modifiers.utils import update_fused_layer_weight_global_scale
 __all__ = ["QuantizationModifier"]
 
 
+# 好像只有Quantization才会使用observer，为什么？
 class QuantizationModifier(Modifier, QuantizationMixin):
     """
     Enables post training quantization (PTQ) and quantization aware training (QAT) for a

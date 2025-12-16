@@ -68,9 +68,12 @@ class SequentialPipeline(CalibrationPipeline):
 
         # trace subgraphs
         sample_input = next(iter(dataloader))
+        # 为什么还在用trace，现在不适用compile淘汰了trace吗？
+        # 似乎一个layer是一个subgraph，还不清楚是怎么划分子图的
         subgraphs = trace_subgraphs(model, sample_input, sequential_targets, ignore)
         num_subgraphs = len(subgraphs)
 
+        # 这些方法激活event，然后调用modifier的各类event处理方法
         LifecycleCallbacks.calibration_epoch_start()
 
         # TODO: remove this to enable quantization aware calibration for GPTQ and AWQ
@@ -105,6 +108,7 @@ class SequentialPipeline(CalibrationPipeline):
 
                     LifecycleCallbacks.sequential_epoch_end()
 
+                    # 用已经量化后的模块，重新算一次输出，把新的激活存下来，给下一个 subgraph 用
                     # this pass does not trigger modifier hooks
                     # and is only used for capturing outputs of newly compressed modules
                     with HooksMixin.disable_hooks():

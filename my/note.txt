@@ -1,0 +1,13 @@
+
+
+- 为什么特定算法支持的格式有限制
+- 量化推理是如何实现的
+- 为什么可以不同的Modifier组合在一起
+
+quant下一步计划
+在熟悉一下llm compressor中smooth quant的流程
+量化具体发生在哪一步，量化权重又是如何保存的
+llm compressor中observer中有mse的相关内容
+llm compresso 好像还有微调和训练的内容，这些是什么
+deepseekv3中config json那些量化参数是如何规定的
+vllm中一个模型可以任意量化吗

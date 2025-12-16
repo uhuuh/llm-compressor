@@ -7,7 +7,8 @@ from setuptools_scm import ScmVersion
 # Set the build type using an environment variable to give us
 # different package names based on the reason for the build.
 VALID_BUILD_TYPES = {"release", "nightly", "dev"}
-BUILD_TYPE = os.environ.get("BUILD_TYPE", "dev")
+# 默认是dev模式，依赖包使用最新的，执行可能会有问题
+BUILD_TYPE = os.environ.get("BUILD_TYPE", "release")
 if BUILD_TYPE not in VALID_BUILD_TYPES:
     raise ValueError(
         f"Unsupported build type {BUILD_TYPE!r}, must be one of {VALID_BUILD_TYPES}"

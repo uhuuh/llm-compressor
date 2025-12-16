@@ -37,6 +37,7 @@ class CalibrationPipeline(ABC, RegistryMixin):
         :param user: pipeline name passed by user
         :return: CalibrationPipeline instance to be called with data (if not datafree)
         """
+        # 这里根据入参和modifier来决定pipeline
         user = standardize_lookup_name(user) if user else None
         inferred = standardize_lookup_name(cls._infer_pipeline(modifiers))
         independent = standardize_lookup_name("independent")

@@ -28,6 +28,7 @@ __all__ = ["modify_save_pretrained", "untie_word_embeddings"]
 
 
 def modify_save_pretrained(model: PreTrainedModel):
+    # 这里修改了save_pretrained的行为，保存压缩后的模型
     """
     Overrides a PreTrainedModel's save_pretrained() method with a wrapped version that
     supports compression. The new save_pretrained function performs the following saving

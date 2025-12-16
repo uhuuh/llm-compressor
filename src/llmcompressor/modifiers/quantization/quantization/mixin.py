@@ -34,6 +34,7 @@ from llmcompressor.modifiers.utils.hooks import HooksMixin
 __all__ = ["QuantizationMixin"]
 
 
+# Mixin 是一个“用来混入能力的类”, 不能被单独实例化
 class QuantizationMixin(HooksMixin):
     """
     Mixin which enables a Modifier to act as a quantization config, attching observers,
@@ -97,6 +98,7 @@ class QuantizationMixin(HooksMixin):
 
         return value
 
+    # 检查类变量scheme，before说明在实例化前检查
     @field_validator("scheme", mode="before")
     def validate_scheme(
         cls, value: Optional[Union[str, Dict[str, Any]]]

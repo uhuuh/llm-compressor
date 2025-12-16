@@ -32,6 +32,7 @@ from llmcompressor.utils.metric_logging import CompressionLogger
 __all__ = ["GPTQModifier"]
 
 
+# 为什么GPTQ不像其他的smooth quant那样是modifier呢？
 class GPTQModifier(Modifier, QuantizationMixin):
     """
     Implements the GPTQ algorithm from https://arxiv.org/abs/2210.17323. This modifier

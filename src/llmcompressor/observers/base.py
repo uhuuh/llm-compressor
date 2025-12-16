@@ -50,6 +50,12 @@ class Observer(InternalModule, RegistryMixin):
         :return: tuple of scale and zero point based on last observed value
         """
         self.record_observed_tokens(observed)
+        '''
+        子类需要实现calculate_qparams和calculate_gparam
+        get_qparams返回的scale和zero_point，内部根据quantization_args的strategy来调用calculate_qparams或calculate_gparam
+        如果是pre tensor则调用calculate_gparams，否则按照dim调用calculate_qparams（pre token和pre channel的区别就是dim不一样）
+        TODO group和block暂时略过
+        '''
         if should_calculate_gparam:
             return self.get_gparam(observed=observed)
         return self.get_qparams(
